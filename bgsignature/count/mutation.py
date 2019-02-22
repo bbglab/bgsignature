@@ -1,0 +1,59 @@
+import collections
+import logging
+
+from bgsignature.count import SignatureCounter, GroupSignatureCounter
+from bgsignature.reference import get_kmer, reverse_complementary
+
+logger = logging.getLogger(__name__)
+
+
+def _read(mut, genome, size):
+    chr_ = mut['CHROMOSOME']
+    pos = mut['POSITION']
+    ref = mut['REF']
+    alt = mut['ALT']
+    kmer = get_kmer(genome, chr_, pos, size=size)
+    mid = size // 2
+    if kmer[mid] != ref:
+        logger.debug('Reference mismatch in mutation %s:%d %S>$s' % (chr_, pos, ref, alt))
+        return None
+    if mut.get('STRAND', '+') == '-':  # negative strand
+        kmer = reversed(kmer)
+    return kmer, kmer[:mid] + alt + kmer[mid+1:]
+
+
+class Counter(collections.defaultdict, SignatureCounter):
+
+    def __init__(self):
+        super().__init__(int)
+
+    @staticmethod
+    def _reverse_complementary(seq_ref, seq_alt):
+        return reverse_complementary(seq_ref), reverse_complementary(seq_alt)
+
+    def collapse(self):
+        reverse_counter = Counter({Counter._reverse_complementary(*k): v for k, v in self.items()})
+        return reverse_counter + self
+
+
+def count(mutations, genome, size):
+    counter = Counter()
+    for mut in mutations:
+        change = _read(mut, genome, size)
+        counter[change] += 1
+    return counter
+
+
+class GroupCounter(collections.defaultdict, GroupSignatureCounter):
+
+    def __init__(self):
+        super().__init__(Counter)
+
+
+def count_group(mutations, genome, size, group):
+    counter = GroupCounter()
+    for mut in mutations:
+        change = _read(mut, genome, size)
+        key = mut[group]
+        counter[key][change] += 1
+    return counter
