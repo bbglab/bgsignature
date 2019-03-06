@@ -16,7 +16,7 @@ def check_params(mutations_file, regions_file, kmer_size):
         raise BGSignatureError('Invalid k-mer size')
 
 
-def _count(mutations_file, regions_file, kmer_size, genome_build, group=None, cores=None):
+def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False, group=None, cores=None):
 
     # Identify the counting module (count regions or mutations)
     if mutations_file is not None:
@@ -30,10 +30,10 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, group=None, co
 
     # Identify the function to be used (count or group count)
     if group is None:
-        function = functools.partial(module.count, genome=genome_build, size=kmer_size)
+        function = functools.partial(module.count, genome=genome_build, size=kmer_size, excludeN=excludeN)
         empty = module.Counter()
     else:
-        function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group)
+        function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group, excludeN=excludeN)
         empty = module.GroupCounter()
 
     # Identify the execution type (serial or parallel)
@@ -45,29 +45,30 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, group=None, co
     return counts
 
 
-def count(mutations_file, regions_file, kmer_size, genome_build, collapse=False, group=None, cores=None):
-    counts = _count(mutations_file, regions_file, kmer_size, genome_build, group=group, cores=cores)
+def count(mutations_file, regions_file, kmer_size, genome_build, collapse=False, includeN=False, group=None, cores=None):
+    excludeN = not includeN
+    counts = _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=excludeN, group=group, cores=cores)
 
     return counts.collapse() if collapse else counts
 
 
-def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=False, group=None, cores=None):
-    counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, group=group, cores=cores)
+def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=False, includeN=False, group=None, cores=None):
+    counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
 
     return counts.sum1()
 
 
-def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=False, group=None, cores=None):
-    counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, group=group, cores=cores)
+def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=False, includeN=False, group=None, cores=None):
+    counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
 
-    normalization_counts = count(None, normalize, kmer_size, genome_build, collapse=collapse, cores=cores)
+    normalization_counts = count(None, normalize, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
 
     counts = counts / normalization_counts
 
     return counts.sum1()
 
 
-def main(mutations_file, regions_file, kmer_size, genome_build, normalize=None, collapse=False, group=None, cores=None):
+def main(mutations_file, regions_file, kmer_size, genome_build, normalize=None, collapse=False, includeN=False, group=None, cores=None):
     #TODO
     pass
 

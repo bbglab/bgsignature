@@ -7,7 +7,7 @@ from bgsignature.reference import get_kmer, reverse_complementary
 logger = logging.getLogger(__name__)
 
 
-def _read(mut, genome, size):
+def _read(mut, genome, size, excludeN=False):
     chr_ = mut['CHROMOSOME']
     pos = mut['POSITION']
     ref = mut['REF']
@@ -16,6 +16,8 @@ def _read(mut, genome, size):
     mid = size // 2
     if kmer[mid] != ref:
         logger.debug('Reference mismatch in mutation %s:%d %S>$s' % (chr_, pos, ref, alt))
+        return None
+    if excludeN and 'N' in kmer:
         return None
     if mut.get('STRAND', '+') == '-':  # negative strand
         kmer = reversed(kmer)
@@ -36,10 +38,12 @@ class Counter(collections.defaultdict, SignatureCounter):
         return reverse_counter + self
 
 
-def count(mutations, genome, size):
+def count(mutations, genome, size, excludeN=False):
     counter = Counter()
     for mut in mutations:
-        change = _read(mut, genome, size)
+        change = _read(mut, genome, size, excludeN=excludeN)
+        if change is None:
+            continue
         counter[change] += 1
     return counter
 
@@ -50,10 +54,12 @@ class GroupCounter(collections.defaultdict, GroupSignatureCounter):
         super().__init__(Counter)
 
 
-def count_group(mutations, genome, size, group):
+def count_group(mutations, genome, size, group, excludeN=False):
     counter = GroupCounter()
     for mut in mutations:
-        change = _read(mut, genome, size)
+        change = _read(mut, genome, size, excludeN=excludeN)
+        if change is None:
+            continue
         key = mut[group]
         counter[key][change] += 1
     return counter

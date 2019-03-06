@@ -22,17 +22,18 @@ def check_kmer_size(ctx, param, value):
 @click.option('--normalize', default=None, type=click.Path(exists=True), help="Normalized the counts")
 @click.option('--collapse', default=False, help='Collapse the 192 channels to 96')
 @click.option('--group', default=None, help='Field to group the signature by')
+@click.option('--include-N', 'includeN', default=False,help="Include k-mers with N nucleotides")
 @click.option('--cores', default=None, type=int, help='Cores for paralellization. Default no parallelization')
 @click.option('--output', '-o', default=None, type=click.option(['json', 'pkl', 'json.gz', 'pkl.gz']), help="Format for the output. Default to stdout, otherwise bgsignature with the format")
 @click.option('--debug', default=False, help='Give more output (verbose)')
 @click.version_option()
-def cli(mutations, regions, kmer, genome, normalize, collapse, group, cores, output, debug):
+def cli(mutations, regions, kmer, genome, normalize, collapse, includeN, group, cores, output, debug):
     """Compute the k-mer signature of a mutation or a regions file.
     If both are provided, the signature is computed from the
     mutation that map to the regions"""
     bglogs.configure(debug=debug)
     # TODO check that output exists
-    result = main(mutations, regions, kmer, genome, normalize, collapse, group)
+    result = main(mutations, regions, kmer, genome, normalize, collapse, includeN, group)
     # TODO store or print results
 
 

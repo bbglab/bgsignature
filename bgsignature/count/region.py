@@ -12,7 +12,7 @@ def _read(reg, genome, size):
     stop = reg['STOP']
     seq = get_reg(genome, chr_, start, stop, size=size)
     if reg['STRAND'] == '-':  # negative strand
-        seq = reversed(seq)
+        seq = reversed(seq)  # TODO reverse complementary??/
     return seq
 
 
@@ -23,11 +23,15 @@ class Counter(collections.Counter, SignatureCounter):
         return reverse_counter + self
 
 
-def count(regions, genome, size):
+def count(regions, genome, size, excludeN=False):
     counter = Counter()
     for reg in regions:
         seq = _read(reg, genome, size)
-        counter += Counter(slicing_window(seq, size))
+        if excludeN:
+            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
+        else:
+            counter_seq = Counter(slicing_window(seq, size))
+        counter += counter_seq
     return counter
 
 
@@ -37,10 +41,14 @@ class GroupCounter(collections.defaultdict, GroupSignatureCounter):
         super().__init__(Counter)
 
 
-def count_in_group(regions, genome, size, group):
+def count_in_group(regions, genome, size, group, excludeN=False):
     counter = GroupCounter()
     for reg in regions:
         seq = _read(reg, genome, size)
         key = reg[group]
-        counter[key] += Counter(slicing_window(seq, size))
+        if excludeN:
+            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
+        else:
+            counter_seq = Counter(slicing_window(seq, size))
+        counter[key] += counter_seq
     return counter
