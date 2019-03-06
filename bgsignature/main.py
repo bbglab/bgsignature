@@ -45,20 +45,20 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
     return counts
 
 
-def count(mutations_file, regions_file, kmer_size, genome_build, collapse=False, includeN=False, group=None, cores=None):
+def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):
     excludeN = not includeN
     counts = _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=excludeN, group=group, cores=cores)
 
     return counts.collapse() if collapse else counts
 
 
-def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=False, includeN=False, group=None, cores=None):
+def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
 
     return counts.sum1()
 
 
-def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=False, includeN=False, group=None, cores=None):
+def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=True, includeN=False, group=None, cores=None):
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
 
     normalization_counts = count(None, normalize, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)

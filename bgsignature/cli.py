@@ -20,9 +20,9 @@ def check_kmer_size(ctx, param, value):
 @click.option('--size', '-s', 'kmer', default=3, type=int, callback=check_kmer_size, help='Size of the kmer to analyze')
 @click.option('--genome', '-g', default='hg19', help='Reference genome')
 @click.option('--normalize', default=None, type=click.Path(exists=True), help="Normalized the counts")
-@click.option('--collapse', default=False, help='Collapse the 192 channels to 96')
+@click.option('--collapse/--no-collapse', 'collapse', default=True, help='Add reverse complementaries')
 @click.option('--group', default=None, help='Field to group the signature by')
-@click.option('--include-N', 'includeN', default=False,help="Include k-mers with N nucleotides")
+@click.option('--include-N/--exclude-N', 'includeN', default=False, help="Include k-mers with N nucleotides")
 @click.option('--cores', default=None, type=int, help='Cores for paralellization. Default no parallelization')
 @click.option('--output', '-o', default=None, type=click.option(['json', 'pkl', 'json.gz', 'pkl.gz']), help="Format for the output. Default to stdout, otherwise bgsignature with the format")
 @click.option('--debug', default=False, help='Give more output (verbose)')
@@ -32,6 +32,7 @@ def cli(mutations, regions, kmer, genome, normalize, collapse, includeN, group, 
     If both are provided, the signature is computed from the
     mutation that map to the regions"""
     bglogs.configure(debug=debug)
+    print(collapse, includeN)
     # TODO check that output exists
     result = main(mutations, regions, kmer, genome, normalize, collapse, includeN, group)
     # TODO store or print results
