@@ -26,7 +26,12 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
     else:
         items = load.regions(regions_file)
         module = region
-        chuck_size = 5000
+        if len(items) <= 30:  # few regions are most likely whole chromosomes, and the best is not to group them
+            chuck_size = 1
+        elif 30 < len(items) < 10**3 and cores is not None:
+            chuck_size = len(items) // cores
+        else:
+            chuck_size = 5000
 
     # Identify the function to be used (count or group count)
     if group is None:
@@ -57,7 +62,7 @@ def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=
 
     return counts.sum1()
 
-
+# TODO normalize file
 def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=True, includeN=False, group=None, cores=None):
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
 
