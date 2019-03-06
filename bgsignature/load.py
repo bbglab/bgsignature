@@ -36,7 +36,7 @@ def mutations(file, regions_file=None):
 
     regions_tree = None if regions_file is None else load_regions_tree(regions_file)
 
-    for row in readers.variants(file, extra=['SAMPLE', 'STAND', 'CANCER_TYPE', 'SIGNATURE'],
+    for row in readers.variants(file, extra=['SAMPLE', 'CANCER_TYPE', 'SIGNATURE'],
                                 required=['CHROMOSOME', 'POSITION', 'REF', 'ALT']):
 
         # Get only SNP
