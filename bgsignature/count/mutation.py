@@ -19,8 +19,6 @@ def _read(mut, genome, size, excludeN=False):
         return None
     if excludeN and 'N' in kmer:
         return None
-    if mut.get('STRAND', '+') == '-':  # negative strand
-        kmer = reversed(kmer)
     return kmer, kmer[:mid] + alt + kmer[mid+1:]
 
 

@@ -11,8 +11,6 @@ def _read(reg, genome, size):
     start = reg['START']
     stop = reg['STOP']
     seq = get_reg(genome, chr_, start, stop, size=size)
-    if reg['STRAND'] == '-':  # negative strand
-        seq = reversed(seq)  # TODO reverse complementary??/
     return seq
 
 
