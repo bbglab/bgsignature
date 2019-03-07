@@ -4,6 +4,7 @@ import logging
 from bgsignature.count import SignatureCounter, GroupSignatureCounter
 from bgsignature.reference import get_kmer, reverse_complementary
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -19,7 +20,10 @@ def _read(mut, genome, size, excludeN=False):
         return None
     if excludeN and 'N' in kmer:
         return None
-    return kmer, kmer[:mid] + alt + kmer[mid+1:]
+    if alt == ref:
+        logger.debug('Mutation has same reference and alternate %s:%d %s>%s' % (chr_, pos, ref, alt))
+        return None
+    return kmer + '>' + alt
 
 
 class Counter(collections.defaultdict, SignatureCounter):
@@ -30,18 +34,19 @@ class Counter(collections.defaultdict, SignatureCounter):
     def __truediv__(self, other):
         counter = self.__class__()
         for k in self.keys():  # only on left values
-            counter[k] = self[k] / other[k[0]]  # use the ref k-mer of the mutation only
+            counter[k] = self[k] / other[k[:-2]]  # use the ref k-mer of the mutation only
         return counter
 
     @staticmethod
-    def _reverse_complementary(seq_ref, seq_alt):
-        return reverse_complementary(seq_ref), reverse_complementary(seq_alt)
+    def _reverse_complementary(key):
+        seq_ref, alt = key.split('>')
+        return reverse_complementary(seq_ref) + '>' + reverse_complementary(alt)
 
     def collapse(self):
         reverse_counter = Counter()
         for k, v in self.items():
-            reverse_counter[Counter._reverse_complementary(*k)] = v
-        return reverse_counter + self
+            reverse_counter[Counter._reverse_complementary(k)] = v
+        return self + reverse_counter
 
 
 def count(mutations, genome, size, excludeN=False):

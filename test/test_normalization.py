@@ -4,16 +4,16 @@ from bgsignature.count import mutation, region
 
 def build_mut_counter():
     counter = mutation.Counter()
-    counter[('AAA', 'ACA')] = 2
-    counter[('ATA', 'ACA')] = 1
-    counter[('CCC', 'CGC')] = 1
+    counter['AAA>C'] = 2
+    counter['ATA>C'] = 1
+    counter['CCC>G'] = 1
     return counter
 
 
 def check_mut_counter(rel_freq_counter):
-    assert rel_freq_counter[('AAA', 'ACA')] == 0.2
-    assert rel_freq_counter[('ATA', 'ACA')] == 0.4
-    assert rel_freq_counter[('CCC', 'CGC')] == 0.4
+    assert rel_freq_counter['AAA>C'] == 0.2
+    assert rel_freq_counter['ATA>C'] == 0.4
+    assert rel_freq_counter['CCC>G'] == 0.4
 
 
 def build_reg_counter():
@@ -69,25 +69,25 @@ def test_reg_mut_counter():
 
 def test_independency():
     counter = mutation.Counter()
-    counter[('AAA', 'ACA')] = 2
-    counter[('AAA', 'ATA')] = 8
+    counter['AAA>C'] = 2
+    counter['AAA>T'] = 8
     for i in range(1, 100):
         normalization_counts = {'AAA': i}
         n = counter.normalize(normalization_counts)
-        assert 0.199999999 < n[('AAA', 'ACA')] < 0.200000001
-        assert 0.799999999 < n[('AAA', 'ATA')] < 0.800000001
+        assert 0.199999999 < n['AAA>C'] < 0.200000001
+        assert 0.799999999 < n['AAA>T'] < 0.800000001
 
 
 def test_same_ref():
     counter = mutation.Counter()
-    counter[('AAA', 'ACA')] = 2
-    counter[('AAA', 'ATA')] = 1
-    counter[('CCC', 'CGC')] = 1
+    counter['AAA>C'] = 2
+    counter['AAA>T'] = 1
+    counter['CCC>G'] = 1
     normalization_counts = {'AAA': 10, 'ATA': 5, 'CCC': 5}
     n = counter.normalize(normalization_counts)
-    assert n[('AAA', 'ATA')] == 0.2
-    assert n[('AAA', 'ACA')] == 0.4
-    assert n[('CCC', 'CGC')] == 0.4
+    assert n['AAA>T'] == 0.2
+    assert n['AAA>C'] == 0.4
+    assert n['CCC>G'] == 0.4
 
 
 def test_missing():

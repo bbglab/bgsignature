@@ -4,16 +4,16 @@ from bgsignature.count import mutation, region
 
 def build_mut_counter():
     counter = mutation.Counter()
-    counter[('AAA', 'ACA')] = 2
-    counter[('AAA', 'ATA')] = 1
-    counter[('CCC', 'CGC')] = 1
+    counter['AAA>C'] = 2
+    counter['AAA>T'] = 1
+    counter['CCC>G'] = 1
     return counter
 
 
 def check_mut_counter(rel_freq_counter):
-    assert rel_freq_counter[('AAA', 'ACA')] == 0.5
-    assert rel_freq_counter[('AAA', 'ATA')] == 0.25
-    assert rel_freq_counter[('CCC', 'CGC')] == 0.25
+    assert rel_freq_counter['AAA>C'] == 0.5
+    assert rel_freq_counter['AAA>T'] == 0.25
+    assert rel_freq_counter['CCC>G'] == 0.25
 
 
 def build_reg_counter():

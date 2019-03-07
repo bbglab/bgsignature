@@ -19,8 +19,8 @@ def test_simple(tmpdir):
                                collapse=False, includeN=False, group=None, cores=None)
 
     assert len(counts) == 2
-    assert counts[('TAC', 'TCC')] == 1
-    assert counts[('ACG', 'ATG')] == 1
+    assert counts['TAC>C'] == 1
+    assert counts['ACG>T'] == 1
 
 
 def test_wrong_ref(tmpdir):
@@ -38,8 +38,8 @@ def test_wrong_ref(tmpdir):
                                collapse=False, includeN=False, group=None, cores=None)
 
     assert len(counts) == 2
-    assert counts[('TAC', 'TCC')] == 1
-    assert counts[('ACG', 'ATG')] == 1
+    assert counts['TAC>C'] == 1
+    assert counts['ACG>T'] == 1
 
 
 def test_collapse(tmpdir):
@@ -56,10 +56,10 @@ def test_collapse(tmpdir):
                                collapse=True, includeN=False, group=None, cores=None)
 
     assert len(counts) == 4
-    assert counts[('TAC', 'TCC')] == 1
-    assert counts[('GTA', 'GGA')] == 1
-    assert counts[('ACG', 'ATG')] == 1
-    assert counts[('CGT', 'CAT')] == 1
+    assert counts['TAC>C'] == 1
+    assert counts['GTA>G'] == 1
+    assert counts['ACG>T'] == 1
+    assert counts['CGT>A'] == 1
 
 
 def test_group(tmpdir):
@@ -79,11 +79,11 @@ def test_group(tmpdir):
     assert len(counts) == 2
     counts_x = counts['X']
     assert len(counts_x) == 2
-    assert counts_x[('TAC', 'TCC')] == 1
-    assert counts_x[('ACG', 'ATG')] == 1
+    assert counts_x['TAC>C'] == 1
+    assert counts_x['ACG>T'] == 1
     counts_y = counts['Y']
     assert len(counts_y) == 1
-    assert counts_y[('ACG', 'ATG')] == 1
+    assert counts_y['ACG>T'] == 1
 
 
 def test_group_collapse(tmpdir):
@@ -103,14 +103,14 @@ def test_group_collapse(tmpdir):
     assert len(counts) == 2
     counts_x = counts['X']
     assert len(counts_x) == 4
-    assert counts_x[('TAC', 'TCC')] == 1
-    assert counts_x[('GTA', 'GGA')] == 1
-    assert counts_x[('ACG', 'ATG')] == 1
-    assert counts_x[('CGT', 'CAT')] == 1
+    assert counts_x['TAC>C'] == 1
+    assert counts_x['GTA>G'] == 1
+    assert counts_x['ACG>T'] == 1
+    assert counts_x['CGT>A'] == 1
     counts_y = counts['Y']
     assert len(counts_y)
-    assert counts_y[('ACG', 'ATG')] == 1
-    assert counts_y[('CGT', 'CAT')] == 1
+    assert counts_y['ACG>T'] == 1
+    assert counts_y['CGT>A'] == 1
 
 
 def test_n(tmpdir):
@@ -128,17 +128,17 @@ def test_n(tmpdir):
                                collapse=False, includeN=False, group=None, cores=None)
 
     assert len(counts) == 2
-    assert counts[('ACG', 'ATG')] == 1
-    assert counts[('CGT', 'CTT')] == 1
+    assert counts['ACG>T'] == 1
+    assert counts['CGT>T'] == 1
 
     counts = bgsignature.count(mut_file, None, kmer_size=3, genome_build='acgtn',
                                collapse=False, includeN=True, group=None, cores=None)
 
     assert len(counts) == 4
-    assert counts[('NAC', 'NCC')] == 1
-    assert counts[('ACG', 'ATG')] == 1
-    assert counts[('CGT', 'CTT')] == 1
-    assert counts[('GTN', 'GAN')] == 1
+    assert counts['NAC>C'] == 1
+    assert counts['ACG>T'] == 1
+    assert counts['CGT>T'] == 1
+    assert counts['GTN>A'] == 1
 
 
 def test_5mer(tmpdir):
@@ -155,5 +155,5 @@ def test_5mer(tmpdir):
                                collapse=False, includeN=False, group=None, cores=None)
 
     assert len(counts) == 2
-    assert counts[('GTACG', 'GTCCG')] == 1
-    assert counts[('TACGT', 'TATGT')] == 1
+    assert counts['GTACG>C'] == 1
+    assert counts['TACGT>T'] == 1
