@@ -111,10 +111,6 @@ def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize_f
     else:
         normalization_counts = file.load(normalize_file)
 
-    normalize_file = regions_file if normalize_file is None else regions_file
-    if normalize_file is None:
-        raise BGSignatureError('Missing normalization file')
-
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
     return counts.normalize(normalization_counts)
 
