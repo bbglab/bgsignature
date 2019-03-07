@@ -26,7 +26,7 @@ def _read(mut, genome, size, excludeN=False):
     return kmer + '>' + alt
 
 
-class Counter(collections.defaultdict, SignatureCounter):
+class Counter(SignatureCounter, collections.defaultdict):
 
     def __init__(self):
         super().__init__(int)
@@ -59,7 +59,7 @@ def count(mutations, genome, size, excludeN=False):
     return counter
 
 
-class GroupCounter(collections.defaultdict, GroupSignatureCounter):
+class GroupCounter(GroupSignatureCounter, collections.defaultdict):
 
     def __init__(self):
         super().__init__(Counter)

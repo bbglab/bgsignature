@@ -14,11 +14,11 @@ def _read(reg, genome, size):
     return seq
 
 
-class Counter(collections.Counter, SignatureCounter):
+class Counter(SignatureCounter, collections.Counter):
 
     def collapse(self):
         reverse_counter = Counter({reverse_complementary(k): v for k, v in self.items()})
-        return reverse_counter + self
+        return self + reverse_counter
 
 
 def count(regions, genome, size, excludeN=False):
@@ -33,7 +33,7 @@ def count(regions, genome, size, excludeN=False):
     return counter
 
 
-class GroupCounter(collections.defaultdict, GroupSignatureCounter):
+class GroupCounter(GroupSignatureCounter, collections.defaultdict):
 
     def __init__(self):
         super().__init__(Counter)
