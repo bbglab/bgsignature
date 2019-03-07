@@ -15,7 +15,7 @@ def _read(mut, genome, size, excludeN=False):
     kmer = get_kmer(genome, chr_, pos, size=size)
     mid = size // 2
     if kmer[mid] != ref:
-        logger.debug('Reference mismatch in mutation %s:%d %S>$s' % (chr_, pos, ref, alt))
+        logger.debug('Reference mismatch in mutation %s:%d %s>%s' % (chr_, pos, ref, alt))
         return None
     if excludeN and 'N' in kmer:
         return None
@@ -34,7 +34,9 @@ class Counter(collections.defaultdict, SignatureCounter):
         return reverse_complementary(seq_ref), reverse_complementary(seq_alt)
 
     def collapse(self):
-        reverse_counter = Counter({Counter._reverse_complementary(*k): v for k, v in self.items()})
+        reverse_counter = Counter()
+        for k, v in self.items():
+            reverse_counter[Counter._reverse_complementary(*k)] = v
         return reverse_counter + self
 
 
