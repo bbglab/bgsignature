@@ -25,12 +25,13 @@ class SignatureCounter:
     def collapse(self):
         raise NotImplementedError
 
-    def normalize(self, other):
-        return self / other
-
     def sum1(self):
         total = sum([v for v in self.values()])
         return {k: v / total for k, v in self.items()}
+
+    def normalize(self, other):
+        div = self / other
+        return div.sum1()
 
 
 class GroupSignatureCounter(SignatureCounter):
@@ -61,3 +62,9 @@ class GroupSignatureCounter(SignatureCounter):
         for group, counter in self.items():
             summed[group] = counter.sum1()
         return summed
+
+    def normalize(self, other):
+        normalized = {}
+        for group, counter in self.items():
+            normalized[group] = counter.normalize(other)
+        return normalized

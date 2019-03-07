@@ -39,7 +39,7 @@ class GroupCounter(collections.defaultdict, GroupSignatureCounter):
         super().__init__(Counter)
 
 
-def count_in_group(regions, genome, size, group, excludeN=False):
+def count_group(regions, genome, size, group, excludeN=False):
     counter = GroupCounter()
     for reg in regions:
         seq = _read(reg, genome, size)

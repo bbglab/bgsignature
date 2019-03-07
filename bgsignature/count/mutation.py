@@ -27,6 +27,12 @@ class Counter(collections.defaultdict, SignatureCounter):
     def __init__(self):
         super().__init__(int)
 
+    def __truediv__(self, other):
+        counter = self.__class__()
+        for k in self.keys():  # only on left values
+            counter[k] = self[k] / other[k[0]]  # use the ref k-mer of the mutation only
+        return counter
+
     @staticmethod
     def _reverse_complementary(seq_ref, seq_alt):
         return reverse_complementary(seq_ref), reverse_complementary(seq_alt)

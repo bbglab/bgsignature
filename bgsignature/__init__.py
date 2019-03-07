@@ -1,1 +1,1 @@
-from bgsignature.main import count, probability, normalize
+from bgsignature.main import count, relative_frequency, normalize
