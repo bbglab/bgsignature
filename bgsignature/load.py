@@ -15,13 +15,12 @@ def build_regions_tree(regions):
     logger.info('Building regions tree')
     regions_tree = defaultdict(IntervalTree)
     i = 0
-    for i, (k, allr) in enumerate(regions.items()):
+    for i, r in enumerate(regions):
 
         if i % 7332 == 0:
             logger.info("[%d of %d]", i+1, len(regions))
 
-        for r in allr:
-            regions_tree[r['CHROMOSOME']].addi(r['START'], r['STOP']+1)
+        regions_tree[r['CHROMOSOME']].addi(r['START'], r['STOP']+1)
     logger.info("[%d of %d]", i+1, len(regions))
     return regions_tree
 
@@ -49,4 +48,5 @@ def mutations(file, regions_file=None):
 
 
 def regions(file):
-    return readers.elements(file)
+    return readers.elements(file, required=['CHROMOSOME', 'START', 'STOP'],
+                            extra=['ELEMENT', 'SYMBOL'])

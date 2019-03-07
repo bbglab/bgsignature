@@ -24,11 +24,11 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
         module = mutation
         chuck_size = 10000
     else:
-        items = load.regions(regions_file)
+        items = [r for r in load.regions(regions_file)]
         module = region
         if len(items) <= 30:  # few regions are most likely whole chromosomes, and the best is not to group them
             chuck_size = 1
-        elif 30 < len(items) < 10**3 and cores is not None:
+        elif 30 < len(items) < 5*10**3 and cores is not None:  # make even groups
             chuck_size = len(items) // cores
         else:
             chuck_size = 5000
@@ -62,14 +62,16 @@ def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=
 
     return counts.sum1()
 
-# TODO normalize file
-def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize, collapse=True, includeN=False, group=None, cores=None):
+
+def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize_file=None, collapse=True, includeN=False, group=None, cores=None):
+
+    normalize_file = regions_file if normalize_file is None else regions_file
+    if normalize_file is None:
+        raise BGSignatureError('Missing normalization file')
+
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
-
     normalization_counts = count(None, normalize, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
-
     counts = counts / normalization_counts
-
     return counts.sum1()
 
 

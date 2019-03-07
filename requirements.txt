@@ -1,6 +1,6 @@
 bgcache
 bglogs
-bgparsers
+bgparsers>=0.8
 bgreference
 click
 intervaltree
