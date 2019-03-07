@@ -2,7 +2,7 @@ import functools
 import logging
 
 from bgsignature.error import BGSignatureError
-from bgsignature import load
+from bgsignature import load, file
 from bgsignature.count import mutation, region
 from bgsignature.utils import sum_parallel
 
@@ -17,6 +17,8 @@ def check_params(mutations_file, regions_file, kmer_size):
 
 
 def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False, group=None, cores=None):
+
+    check_params(mutations_file, regions_file, kmer_size)
 
     # Identify the counting module (count regions or mutations)
     if mutations_file is not None:
@@ -41,6 +43,8 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
         function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group, excludeN=excludeN)
         empty = module.GroupCounter()
 
+    logger.info('Computing counts...')
+
     # Identify the execution type (serial or parallel)
     if cores is None:  # using generators: low memory
         counts = function(items)
@@ -51,47 +55,68 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
 
 
 def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):
+    """
+    Count k-mers in regions or from mutations
+
+    If both, mutations and regions, are provided only mutations that map to the regions
+    are used.
+
+    Args:
+        mutations_file:
+        regions_file:
+        kmer_size: size of the k-mer to count
+        genome_build: build of the reference genome to use
+        collapse (flag, optional): whether to join together reverse complementaries or not.
+          Default: collapsed
+        includeN (flag, optional): whether to include or exclude k-mers with N nucleotides.
+          Default: excluded
+        group (str, optional): key to be used to group the counts.
+          Default: no grouping
+        cores (int, optional): number of cores to use for paralelization.
+          Default: no parallelization.
+
+    Returns:
+        dict. Values are counts and keys are tuples with ref and alt for mutations
+        (e.g. 'AAA', ACA') and string for regions (e.g. 'AAA')
+
+    """
     excludeN = not includeN
     counts = _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=excludeN, group=group, cores=cores)
 
     return counts.collapse() if collapse else counts
 
 
-def probability(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):
+def relative_frequency(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):
+    """
+    After computing the counts make the values sum to 1.
+    """
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
-
     return counts.sum1()
 
 
 def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize_file=None, collapse=True, includeN=False, group=None, cores=None):
+    """
+    After making the counts, divide the counts by other counts in a normalization file
+    and make the result sum to 1.
+
+    The normalize_file parameter is optional. If not provided, the counts from
+    the regions are used.
+
+    """
+    if normalize_file is None:
+        if regions_file is None:
+            raise BGSignatureError('Missing normalization file')
+        else:
+            normalization_counts = count(None, normalize_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
+    else:
+        normalization_counts = file.load(normalize_file)
 
     normalize_file = regions_file if normalize_file is None else regions_file
     if normalize_file is None:
         raise BGSignatureError('Missing normalization file')
 
     counts = count(mutations_file, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, group=group, cores=cores)
-    normalization_counts = count(None, normalize, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
-    counts = counts / normalization_counts
-    return counts.sum1()
+    return counts.normalize(normalization_counts)
 
 
-def main(mutations_file, regions_file, kmer_size, genome_build, normalize=None, collapse=False, includeN=False, group=None, cores=None):
-    #TODO
-    pass
-
-    # TODO add the deconstruct sigs feature
-    # check_params(mutations_file, regions_file, kmer_size)
-    #
-    # counts = count(mutations_file, regions_file, kmer_size, genome_build, group=group, cores=cores)
-    #
-    # counts = counts.collapse() if collapse else counts
-    #
-    # if normalize is not None:
-    #     normalization_counts = count(None, normalize, kmer_size, genome_build, cores=cores)
-    #
-    #     normalization_counts = normalization_counts.collapse() if collapse else normalization_counts
-    #
-    #     counts = counts / normalization_counts
-    #
-    # return counts
-
+# TODO add the deconstruct sigs features

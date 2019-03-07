@@ -32,7 +32,9 @@ def load_regions_tree(file):
 
 
 def mutations(file, regions_file=None):
-
+    """Read mutations.
+    If a regions file is provided, only mutations that map to the regions
+    are returned"""
     regions_tree = None if regions_file is None else load_regions_tree(regions_file)
 
     for row in readers.variants(file, extra=['SAMPLE', 'CANCER_TYPE', 'SIGNATURE'],
@@ -48,5 +50,6 @@ def mutations(file, regions_file=None):
 
 
 def regions(file):
+    """Read regions file"""
     return readers.elements(file, required=['CHROMOSOME', 'START', 'STOP'],
                             extra=['ELEMENT', 'SYMBOL'])
