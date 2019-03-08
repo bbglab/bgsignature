@@ -16,7 +16,7 @@ def check_params(mutations_file, regions_file, kmer_size):
         raise BGSignatureError('Invalid k-mer size')
 
 
-def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False, group=None, cores=None):
+def _count(mutations_file, regions_file, kmer_size, genome_build, includeN=False, group=None, cores=None):
 
     check_params(mutations_file, regions_file, kmer_size)
 
@@ -36,10 +36,10 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
             chuck_size = 10**5
     # Identify the function to be used (count or group count)
     if group is None:
-        function = functools.partial(module.count, genome=genome_build, size=kmer_size, excludeN=excludeN)
+        function = functools.partial(module.count, genome=genome_build, size=kmer_size, includeN=includeN)
         empty = module.Counter()
     else:
-        function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group, excludeN=excludeN)
+        function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group, includeN=includeN)
         empty = module.GroupCounter()
 
     logger.info('Computing counts...')
@@ -78,8 +78,7 @@ def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, 
         (e.g. 'AAA', ACA') and string for regions (e.g. 'AAA')
 
     """
-    excludeN = not includeN
-    counts = _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=excludeN, group=group, cores=cores)
+    counts = _count(mutations_file, regions_file, kmer_size, genome_build, includeN=includeN, group=group, cores=cores)
 
     return counts.collapse() if collapse else counts
 

@@ -21,14 +21,14 @@ class Counter(SignatureCounter, collections.Counter):
         return self + reverse_counter
 
 
-def count(regions, genome, size, excludeN=False):
+def count(regions, genome, size, includeN=False):
     counter = Counter()
     for reg in regions:
         seq = _read(reg, genome, size)
-        if excludeN:
-            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
-        else:
+        if includeN:
             counter_seq = Counter(slicing_window(seq, size))
+        else:
+            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
         counter += counter_seq
     return counter
 
@@ -40,14 +40,14 @@ class GroupCounter(GroupSignatureCounter):
         return self[key]
 
 
-def count_group(regions, genome, size, group, excludeN=False):
+def count_group(regions, genome, size, group, includeN=False):
     counter = GroupCounter()
     for reg in regions:
         seq = _read(reg, genome, size)
         key = reg[group]
-        if excludeN:
-            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
-        else:
+        if includeN:
             counter_seq = Counter(slicing_window(seq, size))
+        else:
+            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
         counter[key] += counter_seq
     return counter

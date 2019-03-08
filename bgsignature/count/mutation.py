@@ -8,7 +8,7 @@ from bgsignature.reference import get_kmer, reverse_complementary
 logger = logging.getLogger(__name__)
 
 
-def _read(mut, genome, size, excludeN=False):
+def _read(mut, genome, size, includeN=False):
     chr_ = mut['CHROMOSOME']
     pos = mut['POSITION']
     ref = mut['REF']
@@ -18,7 +18,7 @@ def _read(mut, genome, size, excludeN=False):
     if kmer[mid] != ref:
         logger.debug('Reference mismatch in mutation %s:%d %s>%s' % (chr_, pos, ref, alt))
         return None
-    if excludeN and 'N' in kmer:
+    if not includeN and 'N' in kmer:
         return None
     if alt == ref:
         logger.debug('Mutation has same reference and alternate %s:%d %s>%s' % (chr_, pos, ref, alt))
@@ -49,10 +49,10 @@ class Counter(SignatureCounter):
         return self + reverse_counter
 
 
-def count(mutations, genome, size, excludeN=False):
+def count(mutations, genome, size, includeN=False):
     counter = Counter()
     for mut in mutations:
-        change = _read(mut, genome, size, excludeN=excludeN)
+        change = _read(mut, genome, size, includeN=includeN)
         if change is None:
             continue
         counter[change] += 1
@@ -66,10 +66,10 @@ class GroupCounter(GroupSignatureCounter):
         return self[key]
 
 
-def count_group(mutations, genome, size, group, excludeN=False):
+def count_group(mutations, genome, size, group, includeN=False):
     counter = GroupCounter()
     for mut in mutations:
-        change = _read(mut, genome, size, excludeN=excludeN)
+        change = _read(mut, genome, size, includeN=includeN)
         if change is None:
             continue
         key = mut[group]
