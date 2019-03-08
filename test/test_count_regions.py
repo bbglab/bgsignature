@@ -88,6 +88,7 @@ def test_group_collapse(tmpdir):
 
 
 def test_n(tmpdir):
+    """Test including N nucleotides"""
     lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
     lines.append('\t'.join(['1', '6', '9', 'GENE1', 'SYMBOL1']))
 
@@ -107,6 +108,7 @@ def test_n(tmpdir):
 
 
 def test_n_exclude(tmpdir):
+    """Test excluding N nucleotides"""
     lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
     lines.append('\t'.join(['1', '6', '9', 'GENE1', 'SYMBOL1']))
 
@@ -124,7 +126,7 @@ def test_n_exclude(tmpdir):
 
 
 def test_5mer(tmpdir):
-    """Simple test of a mutations file"""
+    """Simple test of a mutations file using pentamers"""
     lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
 

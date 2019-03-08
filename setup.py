@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 
 
 VERSION = "0.1"
-DESCRIPTION = "BBGLab tool"
+DESCRIPTION = "Compute genome signatures"
 
 directory = path.dirname(path.abspath(__file__))
 
@@ -23,7 +23,7 @@ setup(
     description=DESCRIPTION,
     long_description=long_description,
     long_description_content_type='text/x-rst',
-    url="",
+    url="https://bitbucket.org/bgframework/bgsignature",
     author="Barcelona Biomedical Genomics Lab",
     author_email="bbglab@irbbarcelona.org",
     license="Apache Software License 2.0",

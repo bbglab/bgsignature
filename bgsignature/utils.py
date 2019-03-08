@@ -22,9 +22,7 @@ def slicing_window(seq, n):
 
 
 def chunkizator(iterable, size=1000):
-    """
-    Creates chunks from an iterable
-    """
+    """Creates chunks from an iterable"""
     s = 0
     chunk = []
     for i in iterable:
@@ -38,14 +36,16 @@ def chunkizator(iterable, size=1000):
 
 
 def sum_parallel(function, items, initial, chuck_size, cores):
+    """Call a function in parallel and sum the output to the initial value"""
     value = initial
     with Pool(int(cores)) as pool:
         for c in pool.imap_unordered(function, chunkizator(items, size=chuck_size)):
-            value = value + c
+            value += c
     return value
 
 
 def __open_file(file, mode="rt"):
+    """Open file with different compression formats"""
 
     # Detect open method
     if file.endswith('gz') or file.endswith('bgz'):
@@ -63,14 +63,6 @@ def file_open(file=None, mode='wt'):
     """
     Open file in write mode or send to STDOUT
     if file is None
-
-    Args:
-        file: file path
-        mode:
-
-    Returns:
-        File descriptor.
-
     """
     if file:
         fh = __open_file(file, mode)

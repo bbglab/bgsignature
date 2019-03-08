@@ -1,3 +1,4 @@
+"""Utilities related to the reference genome"""
 
 from bgreference import refseq
 

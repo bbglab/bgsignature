@@ -1,3 +1,5 @@
+"""Utilities for loading and saving signatures"""
+
 import json
 
 from bgsignature.utils import file_open

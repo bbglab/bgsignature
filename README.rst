@@ -83,20 +83,30 @@ that accept similar parameters except the output.
 The return object can be used as a dictionary.
 
 If you already have your files loaded in Python
-you can use directly the "low-level" functions that
-do the count. E.g.:
+you can use directly count function
+in the corresponding module.
+E.g.:
 
 .. code:: python
 
    from bgsignature.count import mutation
    mutation.count(mutations, 'hg38', 3)
+
+In addition, you can also
+use the the "low-level" functions that
+do the count (``count_all``
+and ``count_group``)
+which are much simple and do not
+perform any kind of parallelization.
+E.g.:
+
+.. code:: python
+
+   from bgsignature.count import mutation
+   mutation.count_all(mutations, 'hg38', 3)
    # or to group mutations by sample
    mutation.count_group(mutations, 'hg38', 3, 'SAMPLE')
 
-.. note:: These Python functions have a parameter
-   which is ``excludeN`` which is the inverse of the
-   ``includeN`` parameter in the "high-level"
-   Python functions
 
 The return object can be normalized to 1,
 using the ``sum1()`` method
@@ -120,6 +130,11 @@ must be taken into account:
   This means that you need to manually remove the ones you
   are not interested in.
 
+- when using ``bgsignature.count.mutation.count``
+  or ``bgsignature.count.region.count`` function
+  and a number of ``cores`` for paralelization,
+  the ``chunk`` parameter must be selected
+  adequately, as a it can have a huge impact on performance.
 
 File formats
 ------------

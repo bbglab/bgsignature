@@ -114,6 +114,7 @@ def test_group_collapse(tmpdir):
 
 
 def test_n(tmpdir):
+    """Test with N nucleotides"""
     lines = ['\t'.join(['CHR', 'POS', 'REF', 'ALT'])]
     lines.append('\t'.join(['1', '6', 'A', 'C']))
     lines.append('\t'.join(['1', '7', 'C', 'T']))
@@ -124,6 +125,7 @@ def test_n(tmpdir):
     with open(mut_file, 'w') as fd:
         fd.write('\n'.join(lines))
 
+    # exclude Ns
     counts = bgsignature.count(mut_file, None, kmer_size=3, genome_build='acgtn',
                                collapse=False, includeN=False, group=None, cores=None)
 
@@ -131,6 +133,7 @@ def test_n(tmpdir):
     assert counts['ACG>T'] == 1
     assert counts['CGT>T'] == 1
 
+    # include Ns
     counts = bgsignature.count(mut_file, None, kmer_size=3, genome_build='acgtn',
                                collapse=False, includeN=True, group=None, cores=None)
 
@@ -142,7 +145,7 @@ def test_n(tmpdir):
 
 
 def test_5mer(tmpdir):
-    """Simple test of a mutations file"""
+    """Simple test of a mutations file using pentamers"""
     lines = ['\t'.join(['CHR', 'POS', 'REF', 'ALT'])]
     lines.append('\t'.join(['1', '5', 'A', 'C']))
     lines.append('\t'.join(['1', '6', 'C', 'T']))

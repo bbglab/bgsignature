@@ -16,7 +16,6 @@ def compare_dicts(d1, d2):
         assert d1[k] == d2[k]
 
 
-
 def test_mutations():
     serial = mutation.count(MUTATIONS, genome='hg19')
     parallel = mutation.count(MUTATIONS, genome='hg19',

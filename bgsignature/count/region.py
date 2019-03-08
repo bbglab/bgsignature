@@ -22,7 +22,7 @@ class Counter(SignatureCounter, collections.Counter):
         return self + reverse_counter
 
 
-def _count(regions, genome, size, includeN=False):
+def count_all(regions, genome, size, includeN=False):
     counter = Counter()
     for reg in regions:
         seq = _read(reg, genome, size)
@@ -41,7 +41,7 @@ class GroupCounter(GroupSignatureCounter):
         return self[key]
 
 
-def _count_group(regions, genome, size, group, includeN=False):
+def count_group(regions, genome, size, group, includeN=False):
     counter = GroupCounter()
     for reg in regions:
         seq = _read(reg, genome, size)
@@ -55,6 +55,6 @@ def _count_group(regions, genome, size, group, includeN=False):
 
 
 def count(regions, genome, size=3, includeN=False, group=None, cores=None, chunk=10000):
-    return base_count(_count, Counter, _count_group, GroupCounter,
+    return base_count(count_all, Counter, count_group, GroupCounter,
                       regions, genome, size=size, includeN=includeN, group=group,
                       cores=cores, chunk=chunk)

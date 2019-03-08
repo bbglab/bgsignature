@@ -49,7 +49,7 @@ class Counter(SignatureCounter):
         return self + reverse_counter
 
 
-def _count(mutations, genome, size, includeN=False):
+def count_all(mutations, genome, size, includeN=False):
     counter = Counter()
     for mut in mutations:
         change = _read(mut, genome, size, includeN=includeN)
@@ -66,7 +66,7 @@ class GroupCounter(GroupSignatureCounter):
         return self[key]
 
 
-def _count_group(mutations, genome, size, group, includeN=False):
+def count_group(mutations, genome, size, group, includeN=False):
     counter = GroupCounter()
     for mut in mutations:
         change = _read(mut, genome, size, includeN=includeN)
@@ -78,6 +78,6 @@ def _count_group(mutations, genome, size, group, includeN=False):
 
 
 def count(mutations, genome, size=3, includeN=False, group=None, cores=None, chunk=10000):
-    return base_count(_count, Counter, _count_group, GroupCounter,
+    return base_count(count_all, Counter, count_group, GroupCounter,
                       mutations, genome, size=size, includeN=includeN, group=group,
                       cores=cores, chunk=chunk)
