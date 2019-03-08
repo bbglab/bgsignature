@@ -33,7 +33,7 @@ def count(regions, genome, size, excludeN=False):
     return counter
 
 
-class GroupCounter(GroupSignatureCounter, dict):
+class GroupCounter(GroupSignatureCounter):
 
     def __missing__(self, key):
         self[key] = Counter()

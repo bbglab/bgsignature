@@ -5,7 +5,7 @@ interfaces should be the same
 """
 
 
-class SignatureCounter:
+class SignatureCounter(dict):
 
     def __add__(self, other):
         counter = self.__class__()  # just to return the same type of object

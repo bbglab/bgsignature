@@ -26,7 +26,7 @@ def _read(mut, genome, size, excludeN=False):
     return kmer + '>' + alt
 
 
-class Counter(SignatureCounter, dict):
+class Counter(SignatureCounter):
 
     def __missing__(self, key):
         return 0
@@ -59,7 +59,7 @@ def count(mutations, genome, size, excludeN=False):
     return counter
 
 
-class GroupCounter(GroupSignatureCounter, dict):
+class GroupCounter(GroupSignatureCounter):
 
     def __missing__(self, key):
         self[key] = Counter()
