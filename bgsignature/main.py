@@ -30,11 +30,10 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
         module = region
         if len(items) <= 30:  # few regions are most likely whole chromosomes, and the best is not to group them
             chuck_size = 1
-        elif 30 < len(items) < 5*10**3 and cores is not None:  # make even groups
+        elif 30 < len(items) < 10**5 and cores is not None:  # make even groups
             chuck_size = len(items) // cores
         else:
-            chuck_size = 5000
-
+            chuck_size = 10**5
     # Identify the function to be used (count or group count)
     if group is None:
         function = functools.partial(module.count, genome=genome_build, size=kmer_size, excludeN=excludeN)
@@ -50,7 +49,6 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, excludeN=False
         counts = function(items)
     else:  # using chucks: everything into memory
         counts = sum_parallel(function, items, empty, chuck_size, cores)
-
     return counts
 
 

@@ -33,10 +33,11 @@ def count(regions, genome, size, excludeN=False):
     return counter
 
 
-class GroupCounter(GroupSignatureCounter, collections.defaultdict):
+class GroupCounter(GroupSignatureCounter, dict):
 
-    def __init__(self):
-        super().__init__(Counter)
+    def __missing__(self, key):
+        self[key] = Counter()
+        return self[key]
 
 
 def count_group(regions, genome, size, group, excludeN=False):
