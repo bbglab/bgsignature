@@ -1,10 +1,8 @@
-import functools
 import logging
 
 from bgsignature.error import BGSignatureError
 from bgsignature import load, file
 from bgsignature.count import mutation, region
-from bgsignature.utils import sum_parallel
 
 logger = logging.getLogger(__name__)
 
@@ -34,22 +32,9 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, includeN=False
             chuck_size = len(items) // cores
         else:
             chuck_size = 10**5
-    # Identify the function to be used (count or group count)
-    if group is None:
-        function = functools.partial(module.count, genome=genome_build, size=kmer_size, includeN=includeN)
-        empty = module.Counter()
-    else:
-        function = functools.partial(module.count_group, genome=genome_build, size=kmer_size, group=group, includeN=includeN)
-        empty = module.GroupCounter()
 
-    logger.info('Computing counts...')
-
-    # Identify the execution type (serial or parallel)
-    if cores is None:  # using generators: low memory
-        counts = function(items)
-    else:  # using chucks: everything into memory
-        counts = sum_parallel(function, items, empty, chuck_size, cores)
-    return counts
+    return module.count(items, genome=genome_build, size=kmer_size, includeN=includeN,
+                        group=group, chunk=chuck_size)
 
 
 def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):

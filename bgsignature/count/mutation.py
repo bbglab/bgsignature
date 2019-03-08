@@ -1,7 +1,7 @@
-import collections
 import logging
 
 from bgsignature.count import SignatureCounter, GroupSignatureCounter
+from bgsignature.count.utils import count as base_count
 from bgsignature.reference import get_kmer, reverse_complementary
 
 
@@ -49,7 +49,7 @@ class Counter(SignatureCounter):
         return self + reverse_counter
 
 
-def count(mutations, genome, size, includeN=False):
+def _count(mutations, genome, size, includeN=False):
     counter = Counter()
     for mut in mutations:
         change = _read(mut, genome, size, includeN=includeN)
@@ -66,7 +66,7 @@ class GroupCounter(GroupSignatureCounter):
         return self[key]
 
 
-def count_group(mutations, genome, size, group, includeN=False):
+def _count_group(mutations, genome, size, group, includeN=False):
     counter = GroupCounter()
     for mut in mutations:
         change = _read(mut, genome, size, includeN=includeN)
@@ -75,3 +75,9 @@ def count_group(mutations, genome, size, group, includeN=False):
         key = mut[group]
         counter[key][change] += 1
     return counter
+
+
+def count(mutations, genome, size=3, includeN=False, group=None, cores=None, chunk=10000):
+    return base_count(_count, Counter, _count_group, GroupCounter,
+                      mutations, genome, size=size, includeN=includeN, group=group,
+                      cores=cores, chunk=chunk)
