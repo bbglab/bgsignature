@@ -2,7 +2,7 @@ from os import path
 from setuptools import setup, find_packages
 
 
-VERSION = "0.1"
+VERSION = "0.2"
 DESCRIPTION = "Compute genome signatures"
 
 directory = path.dirname(path.abspath(__file__))
