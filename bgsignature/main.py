@@ -32,9 +32,8 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, includeN=False
             chuck_size = len(items) // cores
         else:
             chuck_size = 10**5
-
     return module.count(items, genome=genome_build, size=kmer_size, includeN=includeN,
-                        group=group, chunk=chuck_size)
+                        group=group, cores=cores, chunk=chuck_size)
 
 
 def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, includeN=False, group=None, cores=None):

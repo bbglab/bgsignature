@@ -20,10 +20,10 @@ def build_regions_tree(regions):
     for i, r in enumerate(regions):
 
         if i % 7332 == 0:
-            logger.info("[%d of %d]", i+1, len(regions))
+            logger.debug("[%d]", i+1)
 
         regions_tree[r['CHROMOSOME']].addi(r['START'], r['STOP']+1)
-    logger.info("[%d of %d]", i+1, len(regions))
+    logger.debug("Tree done")
     return regions_tree
 
 
