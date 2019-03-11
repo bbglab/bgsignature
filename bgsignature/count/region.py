@@ -22,6 +22,12 @@ class Counter(SignatureCounter, collections.Counter):
         return self + reverse_counter
 
 
+def _slide_without_N(seq, size):
+    for s in slicing_window(seq, size):
+        if 'N' not in s:
+            yield s
+
+
 def count_all(regions, genome, size, includeN=False):
     counter = Counter()
     for reg in regions:
@@ -29,7 +35,7 @@ def count_all(regions, genome, size, includeN=False):
         if includeN:
             counter_seq = Counter(slicing_window(seq, size))
         else:
-            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
+            counter_seq = Counter(_slide_without_N(seq, size))
         counter += counter_seq
     return counter
 
@@ -49,7 +55,7 @@ def count_group(regions, genome, size, group, includeN=False):
         if includeN:
             counter_seq = Counter(slicing_window(seq, size))
         else:
-            counter_seq = Counter([s for s in slicing_window(seq, size) if 'N' not in s])
+            counter_seq = Counter(_slide_without_N(seq, size))
         counter[key] += counter_seq
     return counter
 
