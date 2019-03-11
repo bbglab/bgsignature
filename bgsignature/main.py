@@ -28,7 +28,7 @@ def _count(mutations_file, regions_file, kmer_size, genome_build, includeN=False
         module = region
         if len(items) <= 30:  # few regions are most likely whole chromosomes, and the best is not to group them
             chuck_size = 1
-        elif 30 < len(items) < 10**5 and cores is not None:  # make even groups
+        elif 30 < len(items) < 10**4 and cores is not None:  # make even groups
             chuck_size = len(items) // cores
         else:
             chuck_size = 10**5
