@@ -7,7 +7,7 @@ import bgsignature
 
 def test_simple(tmpdir):
     """Single region"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')
@@ -26,7 +26,7 @@ def test_simple(tmpdir):
 
 def test_collapse(tmpdir):
     """Collapse kmers"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')
@@ -45,7 +45,7 @@ def test_collapse(tmpdir):
 
 def test_group(tmpdir):
     """Group mutations by sample"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
     lines.append('\t'.join(['1', '5', '8', 'GENE2', 'SYMBOL2']))
 
@@ -67,9 +67,9 @@ def test_group(tmpdir):
 
 def test_group_collapse(tmpdir):
     """Group mutations by sample and collapse"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
-    lines.append('\t'.join(['1', '5', '8', 'GENE2', 'SYMBOL2']))
+    lines.append('\t'.join(['1', '5', '8', 'ELEMENT2', 'SYMBOL2']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')
     with open(reg_file, 'w') as fd:
@@ -89,7 +89,7 @@ def test_group_collapse(tmpdir):
 
 def test_n(tmpdir):
     """Test including N nucleotides"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '6', '9', 'GENE1', 'SYMBOL1']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')
@@ -109,7 +109,7 @@ def test_n(tmpdir):
 
 def test_n_exclude(tmpdir):
     """Test excluding N nucleotides"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '6', '9', 'GENE1', 'SYMBOL1']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')
@@ -127,7 +127,7 @@ def test_n_exclude(tmpdir):
 
 def test_5mer(tmpdir):
     """Simple test of a mutations file using pentamers"""
-    lines = ['\t'.join(['CHR', 'START', 'STOP', 'GENE', 'SYMBOL'])]
+    lines = ['\t'.join(['CHR', 'START', 'END', 'ELEMENT', 'SYMBOL'])]
     lines.append('\t'.join(['1', '5', '8', 'GENE1', 'SYMBOL1']))
 
     reg_file = path.join(str(tmpdir), 'reg.tsv')

@@ -22,7 +22,7 @@ def build_regions_tree(regions):
         if i % 7332 == 0:
             logger.debug("[%d]", i+1)
 
-        regions_tree[r['CHROMOSOME']].addi(r['START'], r['STOP']+1)
+        regions_tree[r['CHROMOSOME']].addi(r['START'], r['END']+1)
     logger.debug("Tree done")
     return regions_tree
 
@@ -53,5 +53,5 @@ def mutations(file, regions_file=None):
 
 def regions(file):
     """Read regions file"""
-    return readers.elements(file, required=['CHROMOSOME', 'START', 'STOP'],
+    return readers.elements(file, required=['CHROMOSOME', 'START', 'END'],
                             extra=['ELEMENT', 'SYMBOL'])

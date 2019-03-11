@@ -14,7 +14,7 @@ def compute_sizes(genome, kmer):
 
 
 def write(sizes):
-    print('\t'.join(('CHR', 'START', 'STOP')))
+    print('\t'.join(('CHR', 'START', 'END')))
     for s in sizes:
         print('\t'.join(s))
 

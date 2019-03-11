@@ -10,7 +10,7 @@ from bgsignature.utils import slicing_window
 def _read(reg, genome, size):
     chr_ = reg['CHROMOSOME']
     start = reg['START']
-    stop = reg['STOP']
+    stop = reg['END']
     seq = get_reg(genome, chr_, start, stop, size=size)
     return seq
 
