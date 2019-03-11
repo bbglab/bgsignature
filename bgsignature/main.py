@@ -60,7 +60,7 @@ def count(mutations_file, regions_file, kmer_size, genome_build, collapse=True, 
 
     Returns:
         dict. Values are counts and keys are tuples with ref and alt for mutations
-        (e.g. 'AAA', ACA') and string for regions (e.g. 'AAA')
+        (e.g. 'AAA>C') and string for regions (e.g. 'AAA')
 
     """
     counts = _count(mutations_file, regions_file, kmer_size, genome_build, includeN=includeN, group=group, cores=cores)
@@ -89,7 +89,7 @@ def normalize(mutations_file, regions_file, kmer_size, genome_build, normalize_f
         if regions_file is None:
             raise BGSignatureError('Missing normalization file')
         else:
-            normalization_counts = count(None, normalize_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
+            normalization_counts = count(None, regions_file, kmer_size, genome_build, collapse=collapse, includeN=includeN, cores=cores)
     else:
         normalization_counts = file.load(normalize_file)
 
