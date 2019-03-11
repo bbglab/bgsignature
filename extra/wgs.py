@@ -21,5 +21,5 @@ def write(sizes):
 
 if __name__ == '__main__':
     genome = sys.argv[1]
-    kmer = sys.argv[2]
+    kmer = int(sys.argv[2])
     write(compute_sizes(genome, kmer))
