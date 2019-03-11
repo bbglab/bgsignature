@@ -157,8 +157,8 @@ Regions file
 Tab separated file
 (can be compressed into ``gz``, ``bgz`` or ``xz`` formats)
 with a header and at least these columns:
-``CHROMOSOME``, ``START``, ``STOP``, ``ELEMENT``.
-In addition, ``SYMBL``, and ``SEGMENT``
+``CHROMOSOME``, ``START``, ``END``, ``ELEMENT``.
+In addition, ``SYMBOL``, and ``SEGMENT``
 are optional columns that can be used for
 grouping the signature.
 

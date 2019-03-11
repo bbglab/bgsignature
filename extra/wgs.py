@@ -5,11 +5,11 @@ from bgreference import refseq
 CHR = [str(i) for i in range(1, 23)] + ['X', 'Y']
 
 
-def compute_sizes(genome):
+def compute_sizes(genome, kmer):
     sizes = []
     for chr_ in CHR:
-        seq = refseq(genome, chr_, start=1, size=None)
-        sizes.append(tuple(map(str, (chr_, 1, len(seq)))))
+        seq = refseq(genome, chr_, start=(1+kmer//2), size=None)
+        sizes.append(tuple(map(str, (chr_, 1+kmer//2, len(seq)-kmer//2))))
     return sizes
 
 
@@ -21,4 +21,5 @@ def write(sizes):
 
 if __name__ == '__main__':
     genome = sys.argv[1]
-    write(compute_sizes(genome))
+    kmer = sys.argv[2]
+    write(compute_sizes(genome, kmer))
